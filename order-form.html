@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blanket Order Form • Cozy Fleece Co.</title>
+    <meta
+      name="description"
+      content="Order form for handmade fleece blankets—machine wash & dry. Queen $40, Lap $30."
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --ring: rgba(0, 0, 0, 0.06);
+        --ink: #222;
+        --brand: #5a7cff;
+        --brand-2: #ffa7c0;
+        --radius: 14px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        background: radial-gradient(900px 700px at 20% 0%, #fff2f7, transparent),
+          radial-gradient(900px 700px at 80% 0%, #eef3ff, transparent),
+          linear-gradient(180deg, #ffffff, #f8fbff 60%, #fff7fb 100%);
+        color: var(--ink);
+      }
+      header {
+        position: sticky;
+        top: 0;
+        background: #ffffffcc;
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--ring);
+      }
+      .wrap {
+        width: min(960px, 92vw);
+        margin-inline: auto;
+      }
+      .head-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.75rem 0;
+      }
+      a {
+        color: #333;
+      }
+      .btn {
+        display: inline-block;
+        text-decoration: none;
+        border-radius: 999px;
+        padding: 0.6rem 1rem;
+        border: 1px solid var(--ring);
+        background: #fff;
+        font-weight: 700;
+      }
+      .btn.primary {
+        color: #fff;
+        border: none;
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      }
+      .btn.secondary {
+        background: transparent;
+      }
+
+      main {
+        padding: clamp(1.2rem, 4vw, 2rem) 0;
+      }
+      h1,
+      h2 {
+        font-family: "Quicksand";
+        letter-spacing: 0.02em;
+      }
+      h1 {
+        margin: 0.2rem 0 0.8rem;
+      }
+      p.sub {
+        color: #555;
+        margin-top: 0;
+      }
+
+      form {
+        background: #fff;
+        border: 1px solid var(--ring);
+        border-radius: var(--radius);
+        box-shadow: 0 10px 24px #00000012;
+        padding: 1rem;
+      }
+      .grid {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: 1fr 1fr;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+      }
+      label {
+        font-weight: 700;
+      }
+      input,
+      select,
+      textarea {
+        padding: 0.7rem 0.75rem;
+        border-radius: 10px;
+        border: 1px solid var(--ring);
+        font: inherit;
+        background: #fff;
+      }
+      textarea {
+        min-height: 100px;
+        resize: vertical;
+      }
+      .help {
+        font-size: 0.9rem;
+        color: #666;
+      }
+      .muted {
+        color: #666;
+      }
+
+      .section-title {
+        margin: 1rem 0 0.2rem;
+      }
+
+      .totals {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px dashed var(--ring);
+        padding-top: 1rem;
+        margin-top: 0.5rem;
+      }
+      .total-badge {
+        font-weight: 800;
+        padding: 0.5rem 0.9rem;
+        border-radius: 12px;
+        background: #f6f8ff;
+        border: 1px solid var(--ring);
+      }
+      .actions {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      footer {
+        padding: 1.2rem 0;
+        border-top: 1px solid var(--ring);
+        margin-top: 1.2rem;
+      }
+      .micro {
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      /* Print  PDF */
+      @media print {
+        header,
+        .actions,
+        .help,
+        .muted,
+        .nav-back {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        form {
+          box-shadow: none;
+          border: 1px solid #ccc;
+        }
+        a {
+          color: #000;
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head-inner">
+        <div><strong>Cozy Fleece Co.</strong></div>
+        <nav class="nav-back">
+          <a class="btn" href="index.html">Back to site</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <h1>Blanket Order Form</h1>
+      <p class="sub">
+        Fill this out, click <strong>Download as PDF</strong>, then email it to
+        <a href="mailto:orders@cozyfleece.example">orders@cozyfleece.example</a
+        >.
+      </p>
+
+      <form id="orderForm">
+        <h2 class="section-title">Customer Information</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" required placeholder="Jane Doe" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              placeholder="jane@example.com"
+            />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" placeholder="(___) ___-____" />
+          </div>
+          <div class="field">
+            <label for="date">Order Date</label>
+            <input id="date" name="date" />
+          </div>
+        </div>
+
+        <h2 class="section-title">Blanket Details</h2>
+        <div class="grid">
+          <div class="field">
+            <label for="size">Size</label>
+            <select id="size" name="size" required>
+              <option value="">Select size…</option>
+              <option value="Queen ($40.00)">Queen — $40.00</option>
+              <option value="Lap ($30.00)">Lap — $30.00</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="qty">Quantity</label>
+            <input
+              id="qty"
+              name="qty"
+              type="number"
+              min="1"
+              value="1"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="pattern">Pattern Theme</label>
+            <select id="pattern" name="pattern" required>
+              <option value="">Choose a theme…</option>
+              <option>U.S. Military Branches</option>
+              <option>Pets & Paw Prints</option>
+              <option>Flowers & Botanicals</option>
+              <option>Geometric & Abstract</option>
+              <option>Seasonal / Holiday</option>
+              <option>Solid Color</option>
+              <option>Surprise Me</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="colors">Preferred Colors (optional)</label>
+            <input id="colors" name="colors" placeholder="e.g., navy + gold" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="notes">Notes / Personalization</label>
+          <textarea
+            id="notes"
+            name="notes"
+            placeholder="Any special requests or deadlines?"
+          ></textarea>
+        </div>
+
+        <p class="help">
+          Pricing is straightforward: <strong>Queen $40</strong> and
+          <strong>Lap $30</strong>. No other sizes are offered. All blankets are
+          machine wash (cold) & tumble dry (low).
+        </p>
+
+        <div class="totals">
+          <div class="total-badge" id="summary">Total: $0.00</div>
+          <div class="actions">
+            <button type="button" class="btn" id="calcBtn">Update Total</button>
+            <button type="button" class="btn primary" id="pdfBtn">
+              Download as PDF
+            </button>
+            <a
+              class="btn"
+              href="mailto:orders@cozyfleece.example?subject=Blanket%20Order"
+              >Email Us</a
+            >
+          </div>
+        </div>
+
+        <p class="muted">
+          Production time is typically 3–7 business days after order
+          confirmation. Returns accepted for workmanship defects within 14 days
+          of delivery.
+        </p>
+      </form>
+
+      <footer>
+        <p class="micro">
+          © <span id="year"></span> Cozy Fleece Co. This form is intended to be
+          printed or saved as a PDF for email.
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      // Fill date and year
+      (function () {
+        const d = new Date();
+        const yEl = document.getElementById("year");
+        const dateEl = document.getElementById("date");
+        if (yEl) yEl.textContent = String(d.getFullYear());
+        if (dateEl && !dateEl.value) {
+          const pad = (n) => String(n).padStart(2, "0");
+          dateEl.value =
+            d.getFullYear() +
+            "-" +
+            pad(d.getMonth() + 1) +
+            "-" +
+            pad(d.getDate());
+        }
+      })();
+
+      // Calculate total
+      function computeTotal() {
+        const size = document.getElementById("size").value;
+        const qty = Math.max(
+          1,
+          parseInt(document.getElementById("qty").value || "1", 10)
+        );
+        let unit = 0;
+        if (size.includes("Queen")) unit = 40;
+        else if (size.includes("Lap")) unit = 30;
+        const total = unit * qty;
+        document.getElementById("summary").textContent =
+          "Total: $" + total.toFixed(2);
+        return total;
+      }
+      document
+        .getElementById("calcBtn")
+        .addEventListener("click", computeTotal);
+      document.getElementById("size").addEventListener("change", computeTotal);
+      document.getElementById("qty").addEventListener("input", computeTotal);
+      computeTotal();
+
+      // Print to PDF
+      document.getElementById("pdfBtn").addEventListener("click", () => {
+        const reqIds = ["name", "email", "size", "qty", "pattern"];
+        for (const id of reqIds) {
+          const el = document.getElementById(id);
+          if (!el.value) {
+            alert("Please complete the form before downloading the PDF.");
+            el.focus();
+            return;
+          }
+        }
+        window.print();
+      });
+    </script>
+  </body>
+</html>
