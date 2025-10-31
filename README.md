@@ -1,14 +1,6 @@
-# Cozy Fleece Co.
+# Small Business Website - Handmade Blankets
 
 Website for handmade fleece blankets.
-
-## What’s here
-
-- Landing page with photos, sizes, and pricing
-- Pattern theme preview section
-- Order form that can be printed or saved as PDF
-- Mobile‑friendly layout with soft pastel theme
-- No backend
 
 ## Order Process
 
@@ -21,7 +13,6 @@ Website for handmade fleece blankets.
 
 - HTML / CSS / Vanilla JavaScript
 - Google Fonts (Quicksand & Nunito)
-- No frameworks or build tools required
 
 ## License & Attribution
 
